@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outono Profundo — Coloração Pessoal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kinari:#F1E9DB;
+    --sumi:#1B1A20;
+    --kaki:#C0552E;
+    --ceu:#7C8398;
+    --line:#D9CFBE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--kinari);
+    color:var(--sumi);
+    font-family:"DM Mono",monospace;
+    font-weight:300;
+    line-height:1.6;
+    padding:clamp(28px,6vw,80px) clamp(20px,6vw,90px) 90px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+
+  /* ---- header ---- */
+  header{margin-bottom:clamp(56px,9vw,110px);position:relative}
+  .sun{
+    width:34px;height:34px;border-radius:50%;
+    border:1.5px solid var(--kaki);
+    position:relative;margin-bottom:34px;
+  }
+  .sun::after{
+    content:"";position:absolute;inset:7px;border-radius:50%;
+    background:var(--kaki);
+  }
+  .eyebrow{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--kaki);margin-bottom:22px;
+  }
+  h1{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:clamp(44px,9vw,86px);line-height:.98;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--kaki)}
+  .sub{
+    font-family:"Instrument Serif",serif;font-style:italic;
+    font-size:clamp(18px,3vw,24px);color:var(--ceu);
+    margin-top:18px;max-width:46ch;
+  }
+  .lede{
+    margin-top:30px;max-width:54ch;font-size:13.5px;
+    color:#5b554c;line-height:1.85;
+  }
+
+  /* ---- section ---- */
+  .section-head{
+    display:flex;align-items:baseline;gap:18px;
+    margin:clamp(60px,9vw,100px) 0 30px;
+  }
+  .section-head .num{
+    font-size:12px;letter-spacing:.2em;color:var(--ceu);
+  }
+  .section-head h2{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:clamp(26px,4.5vw,40px);
+  }
+  .rule{flex:1;height:1px;background:var(--line);align-self:center}
+  .group-label{
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:#8a8madj;color:#9a8f7d;margin:38px 0 16px;
+  }
+
+  /* ---- swatches ---- */
+  .swatches{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+    gap:clamp(14px,2.5vw,22px);
+  }
+  .chip{position:relative}
+  .chip .block{
+    height:clamp(96px,16vw,128px);border-radius:3px;
+    border:1px solid rgba(27,26,32,.06);
+    display:flex;align-items:flex-start;justify-content:flex-end;
+    padding:9px;
+  }
+  .chip .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--kinari);border:1px solid rgba(0,0,0,.15);
+    display:none;
+  }
+  .chip.brand .dot{display:block}
+  .chip .name{
+    font-family:"Instrument Serif",serif;font-style:italic;
+    font-size:16px;margin-top:11px;line-height:1.15;
+  }
+  .chip .hex{
+    font-size:11px;letter-spacing:.08em;color:#7a7468;margin-top:3px;
+    text-transform:uppercase;
+  }
+  .chip.brand .name::after{
+    content:" ✻";color:var(--kaki);font-style:normal;font-size:12px;
+  }
+  .brand-note{
+    font-size:11.5px;color:#7a7468;margin-top:20px;letter-spacing:.02em;
+  }
+  .brand-note b{color:var(--kaki);font-weight:400}
+
+  /* ---- looks ---- */
+  .look{
+    margin-top:clamp(34px,5vw,52px);
+    display:grid;
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  @media(min-width:620px){
+    .look{grid-template-columns:200px 1fr;gap:30px;align-items:center}
+  }
+  .look-meta .lk-name{
+    font-family:"Instrument Serif",serif;font-size:24px;line-height:1.1;
+  }
+  .look-meta .lk-name em{font-style:italic;color:var(--kaki)}
+  .look-meta .lk-note{
+    font-size:12px;color:#5b554c;line-height:1.7;margin-top:10px;
+  }
+  .stack{display:flex;height:118px;border-radius:3px;overflow:hidden;
+    border:1px solid rgba(27,26,32,.06)}
+  .stack span{flex:1;position:relative}
+  .stack span::after{
+    content:attr(data-l);
+    position:absolute;left:0;right:0;bottom:8px;text-align:center;
+    font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(255,255,255,.78);mix-blend-mode:difference;
+  }
+
+  /* ---- avoid ---- */
+  .avoid{
+    margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  }
+  .avoid .sw{width:30px;height:30px;border-radius:50%;
+    border:1px solid rgba(27,26,32,.12)}
+  .avoid .txt{font-size:12.5px;color:#5b554c;max-width:50ch;line-height:1.7}
+
+  footer{
+    margin-top:clamp(70px,10vw,120px);padding-top:26px;
+    border-top:1px solid var(--line);
+    font-size:11px;letter-spacing:.04em;color:#9a8f7d;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  footer em{font-family:"Instrument Serif",serif;font-style:italic;color:var(--ceu)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="eyebrow">Coloração Pessoal · Gi</div>
+    <h1>Outono<br><em>Profundo</em></h1>
+    <p class="sub">Quente, intenso e terroso — cor e contraste de sobra.</p>
+    <p class="lede">Subtom quente (veias esverdeadas), profundidade no cabelo castanho-quase-preto e olhos pretos, com aquele dourado das sardas como assinatura. Você aguenta cores encorpadas sem desaparecer atrás delas. A regra é uma só: tudo o que tem calor e profundidade te ilumina.</p>
+  </header>
+
+  <!-- PALETTE -->
+  <div class="section-head">
+    <span class="num">01</span>
+    <h2>A cartela</h2>
+    <span class="rule"></span>
+  </div>
+
+  <p class="group-label">Neutros</p>
+  <div class="swatches">
+    <div class="chip brand"><div class="block" style="background:#F1E9DB"><span class="dot"></span></div><p class="name">Kinari</p><p class="hex">#F1E9DB</p></div>
+    <div class="chip"><div class="block" style="background:#C8A878"><span class="dot"></span></div><p class="name">Areia</p><p class="hex">#C8A878</p></div>
+    <div class="chip"><div class="block" style="background:#9C6F45"><span class="dot"></span></div><p class="name">Camel</p><p class="hex">#9C6F45</p></div>
+    <div class="chip"><div class="block" style="background:#3E2A21"><span class="dot"></span></div><p class="name">Chocolate</p><p class="hex">#3E2A21</p></div>
+    <div class="chip brand"><div class="block" style="background:#1B1A20"><span class="dot"></span></div><p class="name">Sumi</p><p class="hex">#1B1A20</p></div>
+  </div>
+
+  <p class="group-label">Terras</p>
+  <div class="swatches">
+    <div class="chip brand"><div class="block" style="background:#C0552E"><span class="dot"></span></div><p class="name">Kaki</p><p class="hex">#C0552E</p></div>
+    <div class="chip"><div class="block" style="background:#9E4624"><span class="dot"></span></div><p class="name">Ferrugem</p><p class="hex">#9E4624</p></div>
+    <div class="chip"><div class="block" style="background:#A66A1E"><span class="dot"></span></div><p class="name">Caramelo</p><p class="hex">#A66A1E</p></div>
+    <div class="chip"><div class="block" style="background:#C6962B"><span class="dot"></span></div><p class="name">Mostarda</p><p class="hex">#C6962B</p></div>
+    <div class="chip"><div class="block" style="background:#B5452F"><span class="dot"></span></div><p class="name">Tomate</p><p class="hex">#B5452F</p></div>
+  </div>
+
+  <p class="group-label">Verdes</p>
+  <div class="swatches">
+    <div class="chip"><div class="block" style="background:#707435"><span class="dot"></span></div><p class="name">Oliva</p><p class="hex">#707435</p></div>
+    <div class="chip"><div class="block" style="background:#4E5230"><span class="dot"></span></div><p class="name">Musgo</p><p class="hex">#4E5230</p></div>
+    <div class="chip"><div class="block" style="background:#20504C"><span class="dot"></span></div><p class="name">Petróleo</p><p class="hex">#20504C</p></div>
+  </div>
+
+  <p class="group-label">Vinhos & Dourados</p>
+  <div class="swatches">
+    <div class="chip"><div class="block" style="background:#722A38"><span class="dot"></span></div><p class="name">Bordô</p><p class="hex">#722A38</p></div>
+    <div class="chip"><div class="block" style="background:#8C3A2E"><span class="dot"></span></div><p class="name">Telha</p><p class="hex">#8C3A2E</p></div>
+    <div class="chip"><div class="block" style="background:#A67C1E"><span class="dot"></span></div><p class="name">Ouro velho</p><p class="hex">#A67C1E</p></div>
+  </div>
+
+  <p class="brand-note">✻ &nbsp;Marcados são as cores da sua marca — <b>Kinari, Sumi e Kaki</b> já vivem dentro do seu Outono Profundo. Você se vestiu de Matsuo Sky Studio sem saber.</p>
+
+  <!-- LOOKS -->
+  <div class="section-head">
+    <span class="num">02</span>
+    <h2>Os looks</h2>
+    <span class="rule"></span>
+  </div>
+
+  <div class="look">
+    <div class="look-meta">
+      <p class="lk-name"><em>Ma</em> em terracota</p>
+      <p class="lk-note">O básico-assinatura. Creme + areia deixam o Kaki ser o único protagonista. Dia a dia no estúdio.</p>
+    </div>
+    <div class="stack">
+      <span data-l="creme" style="background:#F1E9DB"></span>
+      <span data-l="areia" style="background:#C8A878"></span>
+      <span data-l="kaki" style="background:#C0552E"></span>
+      <span data-l="chocolate" style="background:#3E2A21"></span>
+    </div>
+  </div>
+
+  <div class="look">
+    <div class="look-meta">
+      <p class="lk-name">Floresta</p>
+      <p class="lk-note">Musgo e chocolate aterram; o ouro velho entra só no detalhe (brinco, fivela). Calmo e sofisticado.</p>
+    </div>
+    <div class="stack">
+      <span data-l="musgo" style="background:#4E5230"></span>
+      <span data-l="chocolate" style="background:#3E2A21"></span>
+      <span data-l="camel" style="background:#9C6F45"></span>
+      <span data-l="ouro" style="background:#A67C1E"></span>
+    </div>
+  </div>
+
+  <div class="look">
+    <div class="look-meta">
+      <p class="lk-name">Ferrugem & creme</p>
+      <p class="lk-note">Tricô ferrugem + alfaiataria crua. O contraste quente sem precisar de preto. Outono inteiro num look.</p>
+    </div>
+    <div class="stack">
+      <span data-l="ferrugem" style="background:#9E4624"></span>
+      <span data-l="kinari" style="background:#F1E9DB"></span>
+      <span data-l="caramelo" style="background:#A66A1E"></span>
+    </div>
+  </div>
+
+  <div class="look">
+    <div class="look-meta">
+      <p class="lk-name">Petróleo & ouro</p>
+      <p class="lk-note">Mais arrumado. Petróleo profundo segura o Sumi sem endurecer, e a mostarda acende o rosto.</p>
+    </div>
+    <div class="stack">
+      <span data-l="petróleo" style="background:#20504C"></span>
+      <span data-l="sumi" style="background:#1B1A20"></span>
+      <span data-l="mostarda" style="background:#C6962B"></span>
+    </div>
+  </div>
+
+  <div class="look">
+    <div class="look-meta">
+      <p class="lk-name">Vinho noturno</p>
+      <p class="lk-note">Para a noite. Bordô profundo perto do rosto, Sumi no resto, ouro velho como joia. Drama com calor.</p>
+    </div>
+    <div class="stack">
+      <span data-l="bordô" style="background:#722A38"></span>
+      <span data-l="sumi" style="background:#1B1A20"></span>
+      <span data-l="ouro" style="background:#A67C1E"></span>
+    </div>
+  </div>
+
+  <!-- AVOID -->
+  <div class="section-head">
+    <span class="num">03</span>
+    <h2>Manter longe do rosto</h2>
+    <span class="rule"></span>
+  </div>
+  <div class="avoid">
+    <div class="sw" style="background:#000000"></div>
+    <div class="sw" style="background:#FFFFFF"></div>
+    <div class="sw" style="background:#F4C2D7"></div>
+    <div class="sw" style="background:#C9C2D8"></div>
+    <div class="sw" style="background:#9AA0A6"></div>
+    <p class="txt">Preto puro, branco ótico, pastéis frios e cinza puro — apagam o dourado e marcam as olheiras. Não precisa banir; só afaste da gola ou quebre com um lenço quente.</p>
+  </div>
+
+  <footer>
+    <span>Matsuo · paleta pessoal</span>
+    <span><em>Todo espaço vazio foi uma decisão.</em></span>
+  </footer>
+
+</div>
+</body>
+</html>
